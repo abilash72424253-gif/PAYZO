@@ -11,6 +11,13 @@
 
 <div id="mainPage" style="display:none">
 <div class="top"><h2>💰 PAYZO</h2><p id="simShow"></p><h1>Balance: ₹<span id="bal">5000</span></h1></div>
+
+<div class="box" style="background:#e8ffe8;border:2px solid #00c853">
+<b>💰 Add Money to PAYZO</b>
+<input id="addAmt" type="number" placeholder="Amount - ex: 100000">
+<button class="btn" style="background:#00c853" onclick="addMoney()">➕ Add Money</button>
+</div>
+
 <div class="box"><div class="grid"><div class="g">📷 Scan & Pay</div><div class="g">🏦 UPI Transfer</div><div class="g">📱 Send to Mobile</div><div class="g">📞 Recharge</div></div></div>
 
 <div class="box">
@@ -81,6 +88,7 @@
 let bal=5000, sim='SIM 1';
 function selSim(s){sim=s;document.getElementById('simTxt').innerText='Selected: '+s}
 function login(){if(document.getElementById('pin').value.length<4){alert('4 Digit PIN Podu!');return}document.getElementById('loginPage').style.display='none';document.getElementById('mainPage').style.display='block';document.getElementById('simShow').innerText=sim}
+function addMoney(){let a=parseFloat(document.getElementById('addAmt').value);if(!a||a<=0){alert('Amount Podu Machi!');return}bal+=a;document.getElementById('bal').innerText=bal;document.getElementById('list').innerHTML='💰 Add Money + ₹'+a+'<br>'+document.getElementById('list').innerHTML;document.getElementById('addAmt').value='';alert('✅ ₹'+a+' Added! New Balance: ₹'+bal)}
 function calcIntl(){let rate=parseFloat(document.getElementById('country').value);let amt=parseFloat(document.getElementById('intlAmt').value)||0;let sym=document.getElementById('country').selectedOptions[0].dataset.sym;document.getElementById('intlResult').innerText='Receiver Gets: '+sym+' '+(amt/rate).toFixed(2)}
 function payIntl(){let amt=parseFloat(document.getElementById('intlAmt').value);let name=document.getElementById('intlName').value;if(!name||!amt){alert('Name & Amount Podu Machi!');return}if(amt>bal){alert('Balance Illa!');return}bal-=amt;document.getElementById('bal').innerText=bal;document.getElementById('list').innerHTML='🌍 Intl To '+name+' - ₹'+amt+'<br>'+document.getElementById('list').innerHTML;alert('✅ International Transfer Done! ₹'+amt+' Sent to '+name)}
 </script></body></html>
