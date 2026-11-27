@@ -1,3 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAYZO</title>
+<style>body{font-family:sans-serif;margin:0;background:#f5f5f5}.top{background:#6a0dad;color:#fff;padding:20px;text-align:center;border-radius:0 0 20px 20px}.box{background:#fff;margin:10px;padding:15px;border-radius:15px;box-shadow:0 2px 8px #ddd}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#6a0dad;color:#fff;font-weight:bold;margin:5px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g{background:#f3efff;padding:12px;border-radius:12px;text-align:center}</style>
+</head><body>
+
+<div id="loginPage">
+<div class="top"><h1>💰 PAYZO</h1><p>Pay Smart - Pay Fast</p></div>
+<div class="box"><b>Select SIM</b><div class="grid"><div class="g" onclick="selSim('SIM 1')">📱 SIM 1</div><div class="g" onclick="selSim('SIM 2')">📱 SIM 2</div></div><p id="simTxt">Selected: SIM 1</p><input id="pin" type="password" placeholder="Enter 4 Digit PIN - ex 1234"><button class="btn" onclick="login()">Login ➡️</button></div>
+</div>
+
+<div id="mainPage" style="display:none">
+<div class="top"><h2>💰 PAYZO</h2><p id="simShow"></p><h1>Balance: ₹<span id="bal">5000</span></h1></div>
+<div class="box"><div class="grid"><div class="g">📷 Scan & Pay</div><div class="g">🏦 UPI Transfer</div><div class="g">📱 Send to Mobile</div><div class="g">📞 Recharge</div></div></div>
+
+<div class="box">
+<button class="btn" style="background:#FF6B00" onclick="document.getElementById('intlBox').style.display='block'">🌍 International Transfer - All Countries</button>
+<div id="intlBox" style="display:none;margin-top:10px">
+<b>🌍 Send Money Abroad</b>
 <select id="country" onchange="calcIntl()">
 <option value="92.83" data-sym="$">🇺🇸 USA - USD</option>
 <option value="101.89" data-sym="€">🇪🇺 Europe - EUR</option>
@@ -33,9 +52,9 @@
 <option value="9.17" data-sym="kr">🇸🇪 Sweden - SEK</option>
 <option value="9.53" data-sym="kr">🇳🇴 Norway - NOK</option>
 <option value="13.62" data-sym="kr">🇩🇰 Denmark - DKK</option>
-<option value="22.32" data-sym="zł">🇵🇱 Poland - PLN</option>
+<option value="22.32" data-sym="zl">🇵🇱 Poland - PLN</option>
 <option value="0.26" data-sym="Ft">🇭🇺 Hungary - HUF</option>
-<option value="2.68" data-sym="Kč">🇨🇿 Czech - CZK</option>
+<option value="2.68" data-sym="Kc">🇨🇿 Czech - CZK</option>
 <option value="3.55" data-sym="₺">🇹🇷 Turkey - TRY</option>
 <option value="2.47" data-sym="₪">🇮🇱 Israel - ILS</option>
 <option value="0.24" data-sym="EGP">🇪🇬 Egypt - EGP</option>
@@ -44,8 +63,24 @@
 <option value="0.03" data-sym="₵">🇬🇭 Ghana - GHS</option>
 <option value="0.002" data-sym="MMK">🇲🇲 Myanmar - MMK</option>
 <option value="0.02" data-sym="KHR">🇰🇭 Cambodia - KHR</option>
-<option value="0.0005" data-sym="LAK">🇱🇦 Laos - LAK</option>
 <option value="0.07" data-sym="MNT">🇲🇳 Mongolia - MNT</option>
 <option value="0.18" data-sym="₸">🇰🇿 Kazakhstan - KZT</option>
 <option value="1.09" data-sym="som">🇺🇿 Uzbekistan - UZS</option>
 </select>
+<input id="intlName" placeholder="Receiver Name">
+<input id="intlAcc" placeholder="Bank Account / IBAN / SWIFT">
+<input id="intlAmt" type="number" placeholder="Amount in ₹ - ex: 10000" oninput="calcIntl()">
+<div style="background:#f3efff;padding:12px;border-radius:10px;margin:8px 0;text-align:center"><b id="intlResult">Receiver Gets: $0</b><br><small>Fee: ₹0 • Delivery: 10 Min - 1 Day</small></div>
+<button class="btn" style="background:#FF6B00" onclick="payIntl()">Send International ➡️</button>
+</div>
+</div>
+<div class="box"><b>🧾 Recent Transactions</b><div id="list">No Transactions Yet</div></div>
+</div>
+
+<script>
+let bal=5000, sim='SIM 1';
+function selSim(s){sim=s;document.getElementById('simTxt').innerText='Selected: '+s}
+function login(){if(document.getElementById('pin').value.length<4){alert('4 Digit PIN Podu!');return}document.getElementById('loginPage').style.display='none';document.getElementById('mainPage').style.display='block';document.getElementById('simShow').innerText=sim}
+function calcIntl(){let rate=parseFloat(document.getElementById('country').value);let amt=parseFloat(document.getElementById('intlAmt').value)||0;let sym=document.getElementById('country').selectedOptions[0].dataset.sym;document.getElementById('intlResult').innerText='Receiver Gets: '+sym+' '+(amt/rate).toFixed(2)}
+function payIntl(){let amt=parseFloat(document.getElementById('intlAmt').value);let name=document.getElementById('intlName').value;if(!name||!amt){alert('Name & Amount Podu Machi!');return}if(amt>bal){alert('Balance Illa!');return}bal-=amt;document.getElementById('bal').innerText=bal;document.getElementById('list').innerHTML='🌍 Intl To '+name+' - ₹'+amt+'<br>'+document.getElementById('list').innerHTML;alert('✅ International Transfer Done! ₹'+amt+' Sent to '+name)}
+</script></body></html>
