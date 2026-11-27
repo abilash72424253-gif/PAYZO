@@ -1,94 +1,180 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PAYZO</title>
-<style>body{font-family:sans-serif;margin:0;background:#f5f5f5}.top{background:#6a0dad;color:#fff;padding:20px;text-align:center;border-radius:0 0 20px 20px}.box{background:#fff;margin:10px;padding:15px;border-radius:15px;box-shadow:0 2px 8px #ddd}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#6a0dad;color:#fff;font-weight:bold;margin:5px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g{background:#f3efff;padding:12px;border-radius:12px;text-align:center}</style>
-</head><body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAYZO - Send Money Globally</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0f0f1a;color:#fff;min-height:100vh;padding:20px}
+.container{max-width:420px;margin:0 auto}
+.logo{text-align:center;font-size:32px;font-weight:900;margin:20px 0}
+.logo span{color:#00e676}
+.card{background:#1e1e2e;border-radius:20px;padding:20px;margin-bottom:15px}
+.balance-label{color:#aaa;font-size:13px}
+.balance{font-size:42px;font-weight:900;margin:5px 0}
+.balance small{font-size:20px;color:#00e676}
+input,select{width:100%;padding:14px;border-radius:12px;border:none;background:#2a2a3a;color:#fff;font-size:16px;margin:8px 0;outline:none}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.btn-green{background:#00e676;color:#000}
+.btn-blue{background:#2962ff;color:#fff}
+.btn-dark{background:#2a2a3a;color:#fff}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.history-item{background:#2a2a3a;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
+.badge{background:#00e676;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.calc-box{background:#2a2a3a;border-radius:12px;padding:15px;margin:10px 0;text-align:center}
+.calc-box b{color:#00e676;font-size:22px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
 
+<!-- LOGIN PAGE -->
 <div id="loginPage">
-<div class="top"><h1>💰 PAYZO</h1><p>Pay Smart - Pay Fast</p></div>
-<div class="box"><b>Select SIM</b><div class="grid"><div class="g" onclick="selSim('SIM 1')">📱 SIM 1</div><div class="g" onclick="selSim('SIM 2')">📱 SIM 2</div></div><p id="simTxt">Selected: SIM 1</p><input id="pin" type="password" placeholder="Enter 4 Digit PIN - ex 1234"><button class="btn" onclick="login()">Login ➡️</button></div>
+<div class="logo">PAY<span>ZO</span></div>
+<p style="text-align:center;color:#aaa;margin-bottom:20px">Send Money Globally • Fast & Secure</p>
+<div class="card">
+<h3>Welcome Back 👋</h3>
+<input id="phone" placeholder="Phone Number - 98765 43210" type="tel">
+<input id="pin" placeholder="PIN - 1234" type="password">
+<button class="btn btn-green" onclick="login()">Login to PAYZO</button>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Demo Login: Any Number + Any PIN</p>
+</div>
 </div>
 
-<div id="mainPage" style="display:none">
-<div class="top"><h2>💰 PAYZO</h2><p id="simShow"></p><h1>Balance: ₹<span id="bal">5000</span></h1></div>
+<!-- HOME PAGE -->
+<div id="homePage" class="hidden">
+<div class="logo">PAY<span>ZO</span></div>
 
-<div class="box" style="background:#e8ffe8;border:2px solid #00c853">
-<b>💰 Add Money to PAYZO</b>
-<input id="addAmt" type="number" placeholder="Amount - ex: 100000">
-<button class="btn" style="background:#00c853" onclick="addMoney()">➕ Add Money</button>
+<div class="card">
+<div class="balance-label">Total Balance • INR</div>
+<div class="balance">₹ <span id="bal">0</span></div>
+<div class="row">
+<button class="btn btn-green" onclick="showAdd()">+ Add Money</button>
+<button class="btn btn-blue" onclick="showSend()">Send ↗</button>
+</div>
 </div>
 
-<div class="box"><div class="grid"><div class="g">📷 Scan & Pay</div><div class="g">🏦 UPI Transfer</div><div class="g">📱 Send to Mobile</div><div class="g">📞 Recharge</div></div></div>
+<!-- ADD MONEY -->
+<div class="card" id="addCard">
+<h3>💰 Add Money - Razorpay Secure</h3>
+<input id="addAmt" placeholder="Enter Amount - Ex: 100" type="number">
+<div class="row">
+<button class="btn btn-dark" onclick="setAmt(100)">₹100</button>
+<button class="btn btn-dark" onclick="setAmt(500)">₹500</button>
+<button class="btn btn-dark" onclick="setAmt(1000)">₹1000</button>
+</div>
+<button class="btn btn-green" onclick="payReal()">Pay with Razorpay →</button>
+<p style="color:#888;font-size:11px;text-align:center">UPI / Card / NetBanking • Secured by Razorpay</p>
+</div>
 
-<div class="box">
-<button class="btn" style="background:#FF6B00" onclick="document.getElementById('intlBox').style.display='block'">🌍 International Transfer - All Countries</button>
-<div id="intlBox" style="display:none;margin-top:10px">
-<b>🌍 Send Money Abroad</b>
-<select id="country" onchange="calcIntl()">
-<option value="92.83" data-sym="$">🇺🇸 USA - USD</option>
-<option value="101.89" data-sym="€">🇪🇺 Europe - EUR</option>
-<option value="121.85" data-sym="£">🇬🇧 UK - GBP</option>
-<option value="25.27" data-sym="AED">🇦🇪 UAE Dubai - AED</option>
-<option value="24.65" data-sym="SAR">🇸🇦 Saudi - SAR</option>
-<option value="72.02" data-sym="S$">🇸🇬 Singapore - SGD</option>
-<option value="61.87" data-sym="A$">🇦🇺 Australia - AUD</option>
-<option value="65.22" data-sym="C$">🇨🇦 Canada - CAD</option>
-<option value="51.03" data-sym="NZ$">🇳🇿 New Zealand - NZD</option>
-<option value="111.26" data-sym="CHF">🇨🇭 Switzerland - CHF</option>
-<option value="0.58" data-sym="¥">🇯🇵 Japan - JPY</option>
-<option value="0.06" data-sym="₩">🇰🇷 South Korea - KRW</option>
-<option value="13.91" data-sym="¥">🇨🇳 China - CNY</option>
-<option value="12.08" data-sym="HK$">🇭🇰 Hong Kong - HKD</option>
-<option value="22.59" data-sym="RM">🇲🇾 Malaysia - MYR</option>
-<option value="2.77" data-sym="฿">🇹🇭 Thailand - THB</option>
-<option value="0.005" data-sym="Rp">🇮🇩 Indonesia - IDR</option>
-<option value="1.63" data-sym="₱">🇵🇭 Philippines - PHP</option>
-<option value="0.29" data-sym="₫">🇻🇳 Vietnam - VND</option>
-<option value="0.27" data-sym="Rs">🇱🇰 Sri Lanka - LKR</option>
-<option value="0.69" data-sym="Rs">🇳🇵 Nepal - NPR</option>
-<option value="0.84" data-sym="Tk">🇧🇩 Bangladesh - BDT</option>
-<option value="0.32" data-sym="Rs">🇵🇰 Pakistan - PKR</option>
-<option value="240.74" data-sym="OMR">🇴🇲 Oman - OMR</option>
-<option value="245.72" data-sym="BHD">🇧🇭 Bahrain - BHD</option>
-<option value="296.39" data-sym="KWD">🇰🇼 Kuwait - KWD</option>
-<option value="25.38" data-sym="QAR">🇶🇦 Qatar - QAR</option>
-<option value="5.42" data-sym="R">🇿🇦 South Africa - ZAR</option>
-<option value="5.42" data-sym="R$">🇧🇷 Brazil - BRL</option>
-<option value="4.64" data-sym="$">🇲🇽 Mexico - MXN</option>
-<option value="0.15" data-sym="₽">🇷🇺 Russia - RUB</option>
-<option value="9.17" data-sym="kr">🇸🇪 Sweden - SEK</option>
-<option value="9.53" data-sym="kr">🇳🇴 Norway - NOK</option>
-<option value="13.62" data-sym="kr">🇩🇰 Denmark - DKK</option>
-<option value="22.32" data-sym="zl">🇵🇱 Poland - PLN</option>
-<option value="0.26" data-sym="Ft">🇭🇺 Hungary - HUF</option>
-<option value="2.68" data-sym="Kc">🇨🇿 Czech - CZK</option>
-<option value="3.55" data-sym="₺">🇹🇷 Turkey - TRY</option>
-<option value="2.47" data-sym="₪">🇮🇱 Israel - ILS</option>
-<option value="0.24" data-sym="EGP">🇪🇬 Egypt - EGP</option>
-<option value="9.30" data-sym="₦">🇳🇬 Nigeria - NGN</option>
-<option value="0.06" data-sym="KSh">🇰🇪 Kenya - KES</option>
-<option value="0.03" data-sym="₵">🇬🇭 Ghana - GHS</option>
-<option value="0.002" data-sym="MMK">🇲🇲 Myanmar - MMK</option>
-<option value="0.02" data-sym="KHR">🇰🇭 Cambodia - KHR</option>
-<option value="0.07" data-sym="MNT">🇲🇳 Mongolia - MNT</option>
-<option value="0.18" data-sym="₸">🇰🇿 Kazakhstan - KZT</option>
-<option value="1.09" data-sym="som">🇺🇿 Uzbekistan - UZS</option>
+<!-- SEND INTERNATIONAL -->
+<div class="card" id="sendCard">
+<h3>🌍 Send International</h3>
+<input id="receiver" placeholder="Receiver Name / UPI / Phone">
+<input id="sendAmt" placeholder="Amount in INR" type="number" oninput="calcRate()">
+<select id="country" onchange="calcRate()">
+<option value="1.17">🇺🇸 USA - USD - ₹83.50</option>
+<option value="3.67">🇦🇪 Dubai - AED - ₹22.70</option>
+<option value="0.95">🇬🇧 UK - GBP - ₹105.20</option>
+<option value="0.92">🇪🇺 Europe - EUR - ₹90.10</option>
+<option value="0.26">🇸🇬 Singapore - SGD - ₹61.80</option>
 </select>
-<input id="intlName" placeholder="Receiver Name">
-<input id="intlAcc" placeholder="Bank Account / IBAN / SWIFT">
-<input id="intlAmt" type="number" placeholder="Amount in ₹ - ex: 10000" oninput="calcIntl()">
-<div style="background:#f3efff;padding:12px;border-radius:10px;margin:8px 0;text-align:center"><b id="intlResult">Receiver Gets: $0</b><br><small>Fee: ₹0 • Delivery: 10 Min - 1 Day</small></div>
-<button class="btn" style="background:#FF6B00" onclick="payIntl()">Send International ➡️</button>
+<div class="calc-box">
+Receiver Gets: <br><b id="calcResult">$ 0.00</b><br>
+<span style="font-size:12px;color:#aaa">Fee: ₹0 • Rate Locked</span>
+</div>
+<button class="btn btn-blue" onclick="sendMoney()">Send Money Now →</button>
+</div>
+
+<!-- HISTORY -->
+<div class="card">
+<h3>📜 Recent Transactions</h3>
+<div id="history">
+<p style="color:#888;font-size:13px">No Transactions Yet</p>
 </div>
 </div>
-<div class="box"><b>🧾 Recent Transactions</b><div id="list">No Transactions Yet</div></div>
+
+<button class="btn btn-dark" onclick="logout()">Logout</button>
+</div>
+
 </div>
 
 <script>
-let bal=5000, sim='SIM 1';
-function selSim(s){sim=s;document.getElementById('simTxt').innerText='Selected: '+s}
-function login(){if(document.getElementById('pin').value.length<4){alert('4 Digit PIN Podu!');return}document.getElementById('loginPage').style.display='none';document.getElementById('mainPage').style.display='block';document.getElementById('simShow').innerText=sim}
-function addMoney(){let a=parseFloat(document.getElementById('addAmt').value);if(!a||a<=0){alert('Amount Podu Machi!');return}bal+=a;document.getElementById('bal').innerText=bal;document.getElementById('list').innerHTML='💰 Add Money + ₹'+a+'<br>'+document.getElementById('list').innerHTML;document.getElementById('addAmt').value='';alert('✅ ₹'+a+' Added! New Balance: ₹'+bal)}
-function calcIntl(){let rate=parseFloat(document.getElementById('country').value);let amt=parseFloat(document.getElementById('intlAmt').value)||0;let sym=document.getElementById('country').selectedOptions[0].dataset.sym;document.getElementById('intlResult').innerText='Receiver Gets: '+sym+' '+(amt/rate).toFixed(2)}
-function payIntl(){let amt=parseFloat(document.getElementById('intlAmt').value);let name=document.getElementById('intlName').value;if(!name||!amt){alert('Name & Amount Podu Machi!');return}if(amt>bal){alert('Balance Illa!');return}bal-=amt;document.getElementById('bal').innerText=bal;document.getElementById('list').innerHTML='🌍 Intl To '+name+' - ₹'+amt+'<br>'+document.getElementById('list').innerHTML;alert('✅ International Transfer Done! ₹'+amt+' Sent to '+name)}
-</script></body></html>
+let bal = 0;
+let historyArr = [];
+
+function login(){
+let ph = document.getElementById('phone').value;
+if(!ph){alert('Phone Number Podu Machi!');return;}
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('homePage').classList.remove('hidden');
+}
+function logout(){
+document.getElementById('homePage').classList.add('hidden');
+document.getElementById('loginPage').classList.remove('hidden');
+}
+function setAmt(v){ document.getElementById('addAmt').value = v; }
+function showAdd(){ document.getElementById('addCard').scrollIntoView({behavior:'smooth'}); }
+function showSend(){ document.getElementById('sendCard').scrollIntoView({behavior:'smooth'}); }
+
+function calcRate(){
+let amt = document.getElementById('sendAmt').value || 0;
+let rate = document.getElementById('country').value;
+let usd = (amt / 83.50).toFixed(2);
+document.getElementById('calcResult').innerText = '$ ' + usd;
+}
+
+function payReal(){
+let amt = document.getElementById('addAmt').value;
+if(!amt || amt <= 0){ alert('Amount Podu Machi!'); return; }
+var options = {
+key: "rzp_test_TwrRhpgakCouAo",
+amount: amt * 100,
+currency: "INR",
+name: "PAYZO",
+description: "Add Money to PAYZO Wallet",
+image: "https://i.ibb.co/0jZQ0Xz/payzo.png",
+handler: function(res){
+bal += parseInt(amt);
+document.getElementById('bal').innerText = bal;
+addHistory('Added Money via Razorpay', '+₹' + amt);
+document.getElementById('addAmt').value = '';
+alert('✅ Payment Success!\nPayment ID: ' + res.razorpay_payment_id + '\n₹' + amt + ' Added to PAYZO!');
+},
+prefill: { name: "Abilash", email: "abilash@payzo.com", contact: "9876543210" },
+theme: { color: "#00e676" }
+};
+var rzp = new Razorpay(options);
+rzp.on('payment.failed', function(res){ alert('❌ Payment Failed! Try Again Machi'); });
+rzp.open();
+}
+
+function sendMoney(){
+let amt = parseInt(document.getElementById('sendAmt').value);
+let recv = document.getElementById('receiver').value;
+if(!recv){alert('Receiver Name Podu!');return;}
+if(!amt || amt <= 0){alert('Amount Podu!');return;}
+if(amt > bal){alert('Balance Kammi Machi! First Add Money Pannu!');return;}
+bal -= amt;
+document.getElementById('bal').innerText = bal;
+addHistory('Sent to ' + recv, '-₹' + amt);
+document.getElementById('sendAmt').value = '';
+document.getElementById('receiver').value = '';
+alert('✅ ₹' + amt + ' Sent to ' + recv + ' Successfully!');
+}
+
+function addHistory(title, amt){
+historyArr.unshift({title, amt});
+let html = '';
+historyArr.forEach(h=>{
+html += `<div class="history-item"><span>${h.title}</span><b>${h.amt}</b></div>`;
+});
+document.getElementById('history').innerHTML = html;
+}
+</script>
+</body>
+</html>
