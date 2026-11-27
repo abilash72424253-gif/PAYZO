@@ -1,180 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PAYZO - Send Money Globally</title>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f0f1a;color:#fff;min-height:100vh;padding:20px}
-.container{max-width:420px;margin:0 auto}
-.logo{text-align:center;font-size:32px;font-weight:900;margin:20px 0}
-.logo span{color:#00e676}
-.card{background:#1e1e2e;border-radius:20px;padding:20px;margin-bottom:15px}
-.balance-label{color:#aaa;font-size:13px}
-.balance{font-size:42px;font-weight:900;margin:5px 0}
-.balance small{font-size:20px;color:#00e676}
-input,select{width:100%;padding:14px;border-radius:12px;border:none;background:#2a2a3a;color:#fff;font-size:16px;margin:8px 0;outline:none}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
-.btn-green{background:#00e676;color:#000}
-.btn-blue{background:#2962ff;color:#fff}
-.btn-dark{background:#2a2a3a;color:#fff}
-.row{display:flex;gap:10px}
-.row .btn{flex:1}
-.history-item{background:#2a2a3a;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
-.badge{background:#00e676;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
-.calc-box{background:#2a2a3a;border-radius:12px;padding:15px;margin:10px 0;text-align:center}
-.calc-box b{color:#00e676;font-size:22px}
-.hidden{display:none}
+body{margin:0;background:#0B0B1A;color:white;font-family:sans-serif;text-align:center}
+.top{padding:20px;background:linear-gradient(135deg,#FFD700,#FF8A00);color:black;border-radius:0 0 30px 30px}
+.logo{font-size:50px;font-weight:900}
+.logo span{color:#7C3AED}
+.tag{font-size:12px;letter-spacing:2px}
+.card{background:#1E1E35;margin:15px;padding:20px;border-radius:20px}
+input{width:90%;padding:15px;border-radius:12px;border:none;margin:10px 0;font-size:18px;text-align:center}
+.pay{background:linear-gradient(90deg,#FFD700,#FF8A00);padding:16px;border:none;border-radius:15px;width:90%;font-size:20px;font-weight:900}
+.country{display:flex;justify-content:space-between;background:#2A2A45;padding:12px 15px;margin:8px 15px;border-radius:12px}
 </style>
 </head>
 <body>
-<div class="container">
-
-<!-- LOGIN PAGE -->
-<div id="loginPage">
+<div class="top">
+<div style="font-size:40px">👑💳</div>
 <div class="logo">PAY<span>ZO</span></div>
-<p style="text-align:center;color:#aaa;margin-bottom:20px">Send Money Globally • Fast & Secure</p>
-<div class="card">
-<h3>Welcome Back 👋</h3>
-<input id="phone" placeholder="Phone Number - 98765 43210" type="tel">
-<input id="pin" placeholder="PIN - 1234" type="password">
-<button class="btn btn-green" onclick="login()">Login to PAYZO</button>
-<p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Demo Login: Any Number + Any PIN</p>
+<div class="tag">PAY SMART • LIVE BETTER</div>
+<p>Secure | Fast | Reliable | Worldwide</p>
 </div>
-</div>
-
-<!-- HOME PAGE -->
-<div id="homePage" class="hidden">
-<div class="logo">PAY<span>ZO</span></div>
 
 <div class="card">
-<div class="balance-label">Total Balance • INR</div>
-<div class="balance">₹ <span id="bal">0</span></div>
-<div class="row">
-<button class="btn btn-green" onclick="showAdd()">+ Add Money</button>
-<button class="btn btn-blue" onclick="showSend()">Send ↗</button>
-</div>
+<h3>Send Money Anywhere 🌍</h3>
+<input placeholder="Amount - ₹ / $ / €">
+<input placeholder="Mobile / UPI ID">
+<button class="pay" onclick="alert('PAYZO - Cashfree Live Link Ready!')">PAY NOW ➜</button>
 </div>
 
-<!-- ADD MONEY -->
-<div class="card" id="addCard">
-<h3>💰 Add Money - Razorpay Secure</h3>
-<input id="addAmt" placeholder="Enter Amount - Ex: 100" type="number">
-<div class="row">
-<button class="btn btn-dark" onclick="setAmt(100)">₹100</button>
-<button class="btn btn-dark" onclick="setAmt(500)">₹500</button>
-<button class="btn btn-dark" onclick="setAmt(1000)">₹1000</button>
-</div>
-<button class="btn btn-green" onclick="payReal()">Pay with Razorpay →</button>
-<p style="color:#888;font-size:11px;text-align:center">UPI / Card / NetBanking • Secured by Razorpay</p>
-</div>
+<h3>All Country Transfer</h3>
+<div class="country"><span>🇮🇳 India</span><span>UPI • Card</span></div>
+<div class="country"><span>🇺🇸 USA</span><span>Card • PayPal</span></div>
+<div class="country"><span>🇦🇪 UAE</span><span>Card</span></div>
+<div class="country"><span>🇬🇧 UK</span><span>Card • PayPal</span></div>
+<div class="country"><span>🇸🇬 Singapore</span><span>Card</span></div>
+<div class="country"><span>🇦🇺 Australia</span><span>Card</span></div>
 
-<!-- SEND INTERNATIONAL -->
-<div class="card" id="sendCard">
-<h3>🌍 Send International</h3>
-<input id="receiver" placeholder="Receiver Name / UPI / Phone">
-<input id="sendAmt" placeholder="Amount in INR" type="number" oninput="calcRate()">
-<select id="country" onchange="calcRate()">
-<option value="1.17">🇺🇸 USA - USD - ₹83.50</option>
-<option value="3.67">🇦🇪 Dubai - AED - ₹22.70</option>
-<option value="0.95">🇬🇧 UK - GBP - ₹105.20</option>
-<option value="0.92">🇪🇺 Europe - EUR - ₹90.10</option>
-<option value="0.26">🇸🇬 Singapore - SGD - ₹61.80</option>
-</select>
-<div class="calc-box">
-Receiver Gets: <br><b id="calcResult">$ 0.00</b><br>
-<span style="font-size:12px;color:#aaa">Fee: ₹0 • Rate Locked</span>
-</div>
-<button class="btn btn-blue" onclick="sendMoney()">Send Money Now →</button>
-</div>
-
-<!-- HISTORY -->
-<div class="card">
-<h3>📜 Recent Transactions</h3>
-<div id="history">
-<p style="color:#888;font-size:13px">No Transactions Yet</p>
-</div>
-</div>
-
-<button class="btn btn-dark" onclick="logout()">Logout</button>
-</div>
-
-</div>
-
-<script>
-let bal = 0;
-let historyArr = [];
-
-function login(){
-let ph = document.getElementById('phone').value;
-if(!ph){alert('Phone Number Podu Machi!');return;}
-document.getElementById('loginPage').classList.add('hidden');
-document.getElementById('homePage').classList.remove('hidden');
-}
-function logout(){
-document.getElementById('homePage').classList.add('hidden');
-document.getElementById('loginPage').classList.remove('hidden');
-}
-function setAmt(v){ document.getElementById('addAmt').value = v; }
-function showAdd(){ document.getElementById('addCard').scrollIntoView({behavior:'smooth'}); }
-function showSend(){ document.getElementById('sendCard').scrollIntoView({behavior:'smooth'}); }
-
-function calcRate(){
-let amt = document.getElementById('sendAmt').value || 0;
-let rate = document.getElementById('country').value;
-let usd = (amt / 83.50).toFixed(2);
-document.getElementById('calcResult').innerText = '$ ' + usd;
-}
-
-function payReal(){
-let amt = document.getElementById('addAmt').value;
-if(!amt || amt <= 0){ alert('Amount Podu Machi!'); return; }
-var options = {
-key: "rzp_test_TwrRhpgakCouAo",
-amount: amt * 100,
-currency: "INR",
-name: "PAYZO",
-description: "Add Money to PAYZO Wallet",
-image: "https://i.ibb.co/0jZQ0Xz/payzo.png",
-handler: function(res){
-bal += parseInt(amt);
-document.getElementById('bal').innerText = bal;
-addHistory('Added Money via Razorpay', '+₹' + amt);
-document.getElementById('addAmt').value = '';
-alert('✅ Payment Success!\nPayment ID: ' + res.razorpay_payment_id + '\n₹' + amt + ' Added to PAYZO!');
-},
-prefill: { name: "Abilash", email: "abilash@payzo.com", contact: "9876543210" },
-theme: { color: "#00e676" }
-};
-var rzp = new Razorpay(options);
-rzp.on('payment.failed', function(res){ alert('❌ Payment Failed! Try Again Machi'); });
-rzp.open();
-}
-
-function sendMoney(){
-let amt = parseInt(document.getElementById('sendAmt').value);
-let recv = document.getElementById('receiver').value;
-if(!recv){alert('Receiver Name Podu!');return;}
-if(!amt || amt <= 0){alert('Amount Podu!');return;}
-if(amt > bal){alert('Balance Kammi Machi! First Add Money Pannu!');return;}
-bal -= amt;
-document.getElementById('bal').innerText = bal;
-addHistory('Sent to ' + recv, '-₹' + amt);
-document.getElementById('sendAmt').value = '';
-document.getElementById('receiver').value = '';
-alert('✅ ₹' + amt + ' Sent to ' + recv + ' Successfully!');
-}
-
-function addHistory(title, amt){
-historyArr.unshift({title, amt});
-let html = '';
-historyArr.forEach(h=>{
-html += `<div class="history-item"><span>${h.title}</span><b>${h.amt}</b></div>`;
-});
-document.getElementById('history').innerHTML = html;
-}
-</script>
+<p style="color:#888;font-size:12px">© PAYZO - All Country Money Transfer</p>
 </body>
 </html>
